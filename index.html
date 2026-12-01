@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Please Forgive Me, Khushaliii! 🐼💗</title>
+  <meta name="description" content="A little digital apology gift made with love for my favourite bestie." />
+
+  <!-- Google Fonts: Quicksand, Nunito, Caveat (non-blocking load with system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet" />
+  </noscript>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <!-- =========================================================
+       LOADING SCREEN WITH CUTE PANDA
+       ========================================================= -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-label="Loading your surprise">
+    <div class="loader-card">
+      <div class="loader-panda-wrap" aria-hidden="true">
+        <svg class="loader-panda" viewBox="0 0 180 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lpFace" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#FFF2F6" />
+            </radialGradient>
+            <linearGradient id="lpHeart" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF8EC2" />
+              <stop offset="100%" stop-color="#FF4D8D" />
+            </linearGradient>
+          </defs>
+          <!-- Shadow -->
+          <ellipse cx="90" cy="154" rx="48" ry="10" fill="#F2B8CF" opacity="0.45" />
+          <!-- Ears -->
+          <circle cx="46" cy="48" r="20" fill="#3A2E39" />
+          <circle cx="46" cy="48" r="10" fill="#FFD4E5" opacity="0.6" />
+          <circle cx="134" cy="48" r="20" fill="#3A2E39" />
+          <circle cx="134" cy="48" r="10" fill="#FFD4E5" opacity="0.6" />
+          <!-- Body -->
+          <ellipse cx="90" cy="126" rx="42" ry="30" fill="#FFFFFF" stroke="#F7D9E6" stroke-width="2" />
+          <path d="M52 114 C62 104, 118 104, 128 114 C122 126, 58 126, 52 114 Z" fill="#3A2E39" />
+          <!-- Waving Paw -->
+          <g class="loader-paw-wave">
+            <ellipse cx="42" cy="108" rx="13" ry="18" transform="rotate(-25 42 108)" fill="#3A2E39" />
+            <circle cx="40" cy="102" r="5" fill="#FFC2D9" />
+          </g>
+          <ellipse cx="132" cy="124" rx="13" ry="17" transform="rotate(20 132 124)" fill="#3A2E39" />
+          <!-- Head -->
+          <ellipse cx="90" cy="78" rx="52" ry="44" fill="url(#lpFace)" stroke="#F7D9E6" stroke-width="2" />
+          <!-- Eye patches -->
+          <ellipse cx="67" cy="78" rx="14" ry="17" transform="rotate(-14 67 78)" fill="#3A2E39" />
+          <ellipse cx="113" cy="78" rx="14" ry="17" transform="rotate(14 113 78)" fill="#3A2E39" />
+          <!-- Glossy Eyes -->
+          <circle cx="69" cy="77" r="6" fill="#1D161C" />
+          <circle cx="71" cy="74" r="2.6" fill="#FFFFFF" />
+          <circle cx="67" cy="80" r="1.2" fill="#FFFFFF" />
+          <circle cx="111" cy="77" r="6" fill="#1D161C" />
+          <circle cx="113" cy="74" r="2.6" fill="#FFFFFF" />
+          <circle cx="109" cy="80" r="1.2" fill="#FFFFFF" />
+          <!-- Blush -->
+          <ellipse cx="52" cy="91" rx="9" ry="5.5" fill="#FF9EC4" opacity="0.65" />
+          <ellipse cx="128" cy="91" rx="9" ry="5.5" fill="#FF9EC4" opacity="0.65" />
+          <!-- Nose & Mouth -->
+          <ellipse cx="90" cy="88" rx="5.5" ry="3.8" fill="#3A2E39" />
+          <path d="M84 94 Q90 100 96 94" stroke="#3A2E39" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <!-- Floating Heart -->
+          <path class="loader-mini-heart"
+            d="M90 36 C90 30, 81 26, 77 32 C73 38, 82 46, 90 52 C98 46, 107 38, 103 32 C99 26, 90 30, 90 36 Z"
+            fill="url(#lpHeart)" />
+        </svg>
+      </div>
+      <p class="loader-text">Wrapping a little hug for you...</p>
+      <div class="loader-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AMBIENT PARTICLE LAYERS & GLOBAL FLOATING CONTROLS
+       ========================================================= -->
+  <div id="ambient-hearts" class="ambient-layer" aria-hidden="true"></div>
+  <div id="ambient-petals" class="ambient-layer" aria-hidden="true"></div>
+  <div id="ambient-butterflies" class="ambient-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Controls (Music & Sound Effects) -->
+  <header class="floating-controls" aria-label="Audio and navigation controls">
+    <div class="control-pill glass-pill">
+      <button id="music-toggle" class="icon-btn" type="button" aria-label="Play background music" aria-pressed="false"
+        title="Play / Pause sweet music">
+        <i data-lucide="music" class="icon-music-note"></i>
+        <span class="btn-label" id="music-label">Play Music</span>
+        <span class="music-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+      <span class="pill-divider" aria-hidden="true"></span>
+      <button id="sfx-toggle" class="icon-btn icon-only" type="button" aria-label="Sound effects on" aria-pressed="true"
+        title="Toggle cute sound effects">
+        <i data-lucide="volume-2" id="sfx-icon-on"></i>
+        <i data-lucide="volume-x" id="sfx-icon-off" class="hidden"></i>
+      </button>
+    </div>
+
+    <!-- Section progress dots (desktop/tablet) -->
+    <nav class="section-dots" aria-label="Story sections">
+      <a href="#section-landing" class="dot-link active" data-section="section-landing" aria-label="Landing"></a>
+      <a href="#section-sorry" class="dot-link" data-section="section-sorry" aria-label="I'm Really Sorry"></a>
+      <a href="#section-letter" class="dot-link" data-section="section-letter" aria-label="Apology Letter"></a>
+      <a href="#section-memories" class="dot-link" data-section="section-memories" aria-label="Friendship Memories"></a>
+      <a href="#section-gift" class="dot-link" data-section="section-gift" aria-label="Surprise Gift"></a>
+      <a href="#section-forgive" class="dot-link" data-section="section-forgive" aria-label="Can You Forgive Me"></a>
+      <a href="#section-finale" class="dot-link" data-section="section-finale" aria-label="Final Surprise"></a>
+    </nav>
+  </header>
+
+  <!-- Back-to-Top Floating Button -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <i data-lucide="arrow-up"></i>
+  </button>
+
+  <main id="main-content">
+    <!-- =======================================================
+         SECTION 1: MAGICAL LANDING PAGE
+         ======================================================= -->
+    <section id="section-landing" class="section section-landing">
+      <div class="sparkles-bg" aria-hidden="true">
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span>
+        <span class="sparkle s4">❀</span>
+        <span class="sparkle s5">✧</span>
+        <span class="sparkle s6">✦</span>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-badge glass-pill hero-anim">
+          <i data-lucide="sparkles"></i>
+          <span>A Little Peace Offering Made With Love</span>
+        </div>
+
+        <!-- Large Cute Panda Holding a Pink Heart -->
+        <div class="hero-panda-stage hero-anim">
+          <div class="panda-aura" aria-hidden="true"></div>
+          <svg id="hero-panda" class="character-svg hero-panda-svg" viewBox="0 0 320 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute kawaii panda holding a glowing pink heart">
+            <defs>
+              <radialGradient id="hpBody" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="85%" stop-color="#FFF5F9" />
+                <stop offset="100%" stop-color="#FCE3EE" />
+              </radialGradient>
+              <linearGradient id="hpHeart" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFA3CE" />
+                <stop offset="50%" stop-color="#FF68A8" />
+                <stop offset="100%" stop-color="#F14288" />
+              </linearGradient>
+              <filter id="hpGlow" x="-25%" y="-25%" width="150%" height="150%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#FF6BA6" flood-opacity="0.35" />
+              </filter>
+            </defs>
+
+            <!-- Soft ground shadow -->
+            <ellipse cx="160" cy="276" rx="88" ry="16" fill="#E99AC0" opacity="0.32" />
+
+            <!-- Floating little stars around panda -->
+            <path class="float-star" d="M44 86 L47 93 L54 96 L47 99 L44 106 L41 99 L34 96 L41 93 Z" fill="#FFE08C" />
+            <path class="float-star delay-1" d="M276 78 L279 84 L285 87 L279 90 L276 96 L273 90 L267 87 L273 84 Z"
+              fill="#FFF7D6" />
+            <circle class="float-star delay-2" cx="268" cy="145" r="5" fill="#FFD1E6" />
+            <circle class="float-star" cx="54" cy="152" r="4" fill="#E3C7FF" />
+
+            <!-- Ears -->
+            <g class="panda-ear-left">
+              <circle cx="92" cy="70" r="32" fill="#3B2E3A" />
+              <circle cx="92" cy="70" r="16" fill="#FFD6E7" opacity="0.55" />
+            </g>
+            <g class="panda-ear-right">
+              <circle cx="228" cy="70" r="32" fill="#3B2E3A" />
+              <circle cx="228" cy="70" r="16" fill="#FFD6E7" opacity="0.55" />
+            </g>
+
+            <!-- Little feet -->
+            <ellipse cx="114" cy="256" rx="28" ry="18" transform="rotate(-12 114 256)" fill="#3B2E3A" />
+            <ellipse cx="112" cy="257" rx="14" ry="9" fill="#FFCCE0" opacity="0.7" />
+            <ellipse cx="206" cy="256" rx="28" ry="18" transform="rotate(12 206 256)" fill="#3B2E3A" />
+            <ellipse cx="208" cy="257" rx="14" ry="9" fill="#FFCCE0" opacity="0.7" />
+
+            <!-- Chubby Body -->
+            <ellipse cx="160" cy="208" rx="74" ry="62" fill="url(#hpBody)" stroke="#FAD7E7" stroke-width="2.5" />
+            <!-- Dark panda shoulder band -->
+            <path d="M93 186 C110 164, 210 164, 227 186 C214 205, 106 205, 93 186 Z" fill="#3B2E3A" />
+
+            <!-- Head -->
+            <ellipse cx="160" cy="118" rx="84" ry="70" fill="url(#hpBody)" stroke="#FAD7E7" stroke-width="2.5" />
+
+            <!-- Cute tiny flower crown accent on ear -->
+            <g transform="translate(216, 46)">
+              <circle cx="0" cy="-7" r="6" fill="#FFB3D6" />
+              <circle cx="7" cy="-2" r="6" fill="#FFCBE3" />
+              <circle cx="4" cy="6" r="6" fill="#FFB3D6" />
+              <circle cx="-4" cy="6" r="6" fill="#FFCBE3" />
+              <circle cx="-7" cy="-2" r="6" fill="#FFB3D6" />
+              <circle cx="0" cy="0" r="4.5" fill="#FFE680" />
+            </g>
+
+            <!-- Eye Patches -->
+            <ellipse cx="121" cy="118" rx="23" ry="27" transform="rotate(-14 121 118)" fill="#3B2E3A" />
+            <ellipse cx="199" cy="118" rx="23" ry="27" transform="rotate(14 199 118)" fill="#3B2E3A" />
+
+            <!-- Eyes with sparkle highlights -->
+            <g class="panda-eyes-blink">
+              <circle cx="125" cy="116" r="10.5" fill="#181218" />
+              <circle cx="129" cy="111" r="4.2" fill="#FFFFFF" />
+              <circle cx="121" cy="121" r="2" fill="#FFFFFF" />
+              <circle cx="129" cy="120" r="1.2" fill="#FFD1E8" />
+
+              <circle cx="195" cy="116" r="10.5" fill="#181218" />
+              <circle cx="199" cy="111" r="4.2" fill="#FFFFFF" />
+              <circle cx="191" cy="121" r="2" fill="#FFFFFF" />
+              <circle cx="199" cy="120" r="1.2" fill="#FFD1E8" />
+            </g>
+
+            <!-- Rosy Cheeks -->
+            <ellipse cx="94" cy="138" rx="15" ry="9" fill="#FF9BC2" opacity="0.65" />
+            <ellipse cx="226" cy="138" rx="15" ry="9" fill="#FF9BC2" opacity="0.65" />
+
+            <!-- Little Nose & Sweet Smile -->
+            <ellipse cx="160" cy="132" rx="9" ry="6" fill="#3B2E3A" />
+            <ellipse cx="158" cy="130" rx="3" ry="1.5" fill="#7D697B" opacity="0.6" />
+            <path d="M148 142 Q154 150 160 142 Q166 150 172 142" stroke="#3B2E3A" stroke-width="3.2"
+              stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+            <!-- Big Glowing Pink Heart Held in Front -->
+            <g class="held-heart" filter="url(#hpGlow)">
+              <path
+                d="M160 183 C160 171, 139 162, 128 175 C117 188, 130 212, 160 232 C190 212, 203 188, 192 175 C181 162, 160 171, 160 183 Z"
+                fill="url(#hpHeart)" />
+              <path d="M137 178 C140 172, 148 172, 151 177" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"
+                opacity="0.7" />
+              <circle cx="143" cy="184" r="2.2" fill="#FFFFFF" opacity="0.8" />
+            </g>
+
+            <!-- Arms Hugging the Heart -->
+            <ellipse cx="114" cy="204" rx="22" ry="16" transform="rotate(24 114 204)" fill="#3B2E3A" />
+            <ellipse cx="206" cy="204" rx="22" ry="16" transform="rotate(-24 206 204)" fill="#3B2E3A" />
+          </svg>
+        </div>
+
+        <h1 class="hero-title hero-anim">Heyyyy Khushaliii! <span class="emoji-pop">🥺💕</span></h1>
+        <p class="hero-subtitle hero-anim">I have something special for you...</p>
+
+        <div class="hero-cta-wrap hero-anim">
+          <button id="open-surprise-btn" class="btn btn-primary btn-glow" type="button">
+            <span>Open Your Surprise 🎁</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 2: I'M REALLY SORRY
+         ======================================================= -->
+    <section id="section-sorry" class="section section-sorry">
+      <div class="container">
+        <div class="sorry-card glass-card reveal-up">
+          <div class="card-ribbon-tag">
+            <i data-lucide="heart-crack"></i>
+            <span>From the Bottom of My Heart</span>
+          </div>
+
+          <div class="sorry-characters">
+            <!-- Cute Crying Panda -->
+            <div class="char-box">
+              <svg id="sorry-panda" class="character-svg sorry-svg" viewBox="0 0 220 220" fill="none"
+                xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute crying panda">
+                <defs>
+                  <radialGradient id="spBody" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#FBEAF2" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="110" cy="202" rx="58" ry="11" fill="#E3B6CD" opacity="0.4" />
+                <!-- Droopy Ears -->
+                <circle cx="60" cy="64" r="22" fill="#3B2E3A" />
+                <circle cx="60" cy="64" r="10" fill="#FFCFE3" opacity="0.5" />
+                <circle cx="160" cy="64" r="22" fill="#3B2E3A" />
+                <circle cx="160" cy="64" r="10" fill="#FFCFE3" opacity="0.5" />
+                <!-- Body -->
+                <ellipse cx="110" cy="156" rx="50" ry="42" fill="url(#spBody)" stroke="#F6D4E4" stroke-width="2" />
+                <path d="M64 142 C78 128, 142 128, 156 142 C145 156, 75 156, 64 142 Z" fill="#3B2E3A" />
+                <!-- Feet -->
+                <ellipse cx="80" cy="190" rx="18" ry="12" fill="#3B2E3A" />
+                <ellipse cx="140" cy="190" rx="18" ry="12" fill="#3B2E3A" />
+                <!-- Head -->
+                <ellipse cx="110" cy="94" rx="58" ry="48" fill="url(#spBody)" stroke="#F6D4E4" stroke-width="2" />
+                <!-- Eye Patches -->
+                <ellipse cx="83" cy="94" rx="16" ry="19" transform="rotate(-12 83 94)" fill="#3B2E3A" />
+                <ellipse cx="137" cy="94" rx="16" ry="19" transform="rotate(12 137 94)" fill="#3B2E3A" />
+                <!-- Sad Puppy Eyes -->
+                <circle cx="85" cy="94" r="7.5" fill="#181218" />
+                <circle cx="88" cy="90" r="3" fill="#FFFFFF" />
+                <circle cx="82" cy="97" r="2" fill="#D5F1FF" />
+                <circle cx="135" cy="94" r="7.5" fill="#181218" />
+                <circle cx="138" cy="90" r="3" fill="#FFFFFF" />
+                <circle cx="132" cy="97" r="2" fill="#D5F1FF" />
+                <!-- Worried Eyebrows -->
+                <path d="M69 78 Q80 73 91 80" stroke="#7A6277" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                <path d="M151 78 Q140 73 129 80" stroke="#7A6277" stroke-width="2.5" stroke-linecap="round"
+                  fill="none" />
+                <!-- Animated Teardrops -->
+                <path class="teardrop t-left" d="M77 104 C73 111, 72 117, 77 119 C82 117, 81 111, 77 104 Z"
+                  fill="#9AE0FF" />
+                <path class="teardrop t-right" d="M143 104 C139 111, 138 117, 143 119 C148 117, 147 111, 143 104 Z"
+                  fill="#9AE0FF" />
+                <!-- Blush -->
+                <ellipse cx="64" cy="108" rx="10" ry="6" fill="#FF9BC2" opacity="0.6" />
+                <ellipse cx="156" cy="108" rx="10" ry="6" fill="#FF9BC2" opacity="0.6" />
+                <!-- Nose & Wobbly Sad Mouth -->
+                <ellipse cx="110" cy="104" rx="6" ry="4" fill="#3B2E3A" />
+                <path d="M101 116 Q110 109 119 116" stroke="#3B2E3A" stroke-width="2.6" stroke-linecap="round"
+                  fill="none" />
+                <!-- Apologetic Paws Together -->
+                <ellipse cx="94" cy="154" rx="14" ry="11" transform="rotate(25 94 154)" fill="#3B2E3A" />
+                <ellipse cx="126" cy="154" rx="14" ry="11" transform="rotate(-25 126 154)" fill="#3B2E3A" />
+                <!-- Broken/Bandaged Little Heart -->
+                <path
+                  d="M110 144 C110 139, 102 135, 98 140 C94 145, 99 154, 110 162 C121 154, 126 145, 122 140 C118 135, 110 139, 110 144 Z"
+                  fill="#FF7CB4" />
+              </svg>
+            </div>
+
+            <!-- Cute Apologetic Teddy Bear Holding a Heart -->
+            <div class="char-box">
+              <svg id="sorry-teddy" class="character-svg sorry-svg" viewBox="0 0 220 220" fill="none"
+                xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute teddy bear holding a heart">
+                <defs>
+                  <radialGradient id="stFur" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#F7CFA7" />
+                    <stop offset="100%" stop-color="#DDA171" />
+                  </radialGradient>
+                </defs>
+                <ellipse cx="110" cy="202" rx="56" ry="11" fill="#E3B6CD" opacity="0.4" />
+                <!-- Teddy Ears -->
+                <circle cx="64" cy="64" r="20" fill="#DDA171" />
+                <circle cx="64" cy="64" r="11" fill="#FFE1EB" />
+                <circle cx="156" cy="64" r="20" fill="#DDA171" />
+                <circle cx="156" cy="64" r="11" fill="#FFE1EB" />
+                <!-- Body -->
+                <ellipse cx="110" cy="156" rx="48" ry="40" fill="url(#stFur)" />
+                <ellipse cx="110" cy="158" rx="30" ry="26" fill="#FFF2E6" />
+                <!-- Feet -->
+                <ellipse cx="82" cy="190" rx="17" ry="12" fill="#D49464" />
+                <circle cx="82" cy="190" r="7" fill="#FFE1EB" />
+                <ellipse cx="138" cy="190" rx="17" ry="12" fill="#D49464" />
+                <circle cx="138" cy="190" r="7" fill="#FFE1EB" />
+                <!-- Head -->
+                <ellipse cx="110" cy="96" rx="54" ry="46" fill="url(#stFur)" />
+                <!-- Snout -->
+                <ellipse cx="110" cy="108" rx="22" ry="16" fill="#FFF3E8" />
+                <ellipse cx="110" cy="102" rx="7" ry="5" fill="#5D3A29" />
+                <path d="M103 112 Q110 108 117 112" stroke="#5D3A29" stroke-width="2.4" stroke-linecap="round"
+                  fill="none" />
+                <!-- Eyes -->
+                <circle cx="86" cy="90" r="6.5" fill="#3B2318" />
+                <circle cx="88.5" cy="87.5" r="2.4" fill="#FFFFFF" />
+                <circle cx="134" cy="90" r="6.5" fill="#3B2E29" />
+                <circle cx="136.5" cy="87.5" r="2.4" fill="#FFFFFF" />
+                <!-- Teardrop & Shy Blush -->
+                <path class="teardrop t-left" d="M80 98 C77 104, 76 108, 80 110 C84 108, 83 104, 80 98 Z"
+                  fill="#A5E3FF" />
+                <ellipse cx="70" cy="104" rx="9" ry="5.5" fill="#FF98B9" opacity="0.6" />
+                <ellipse cx="150" cy="104" rx="9" ry="5.5" fill="#FF98B9" opacity="0.6" />
+                <!-- Heart Held by Teddy -->
+                <g class="held-heart">
+                  <path
+                    d="M110 144 C110 135, 96 129, 89 138 C82 147, 92 162, 110 174 C128 162, 138 147, 131 138 C124 129, 110 135, 110 144 Z"
+                    fill="#FF669F" />
+                  <path d="M96 140 C99 136, 104 136, 106 140" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"
+                    opacity="0.7" />
+                </g>
+                <!-- Arms -->
+                <ellipse cx="82" cy="150" rx="14" ry="11" transform="rotate(28 82 150)" fill="#DDA171" />
+                <ellipse cx="138" cy="150" rx="14" ry="11" transform="rotate(-28 138 150)" fill="#DDA171" />
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="section-title">I'm Really Sorry...</h2>
+          <p class="sorry-message">
+            I know I hurt you, and I never wanted to make you feel that way. You mean a lot to me.
+          </p>
+
+          <div class="sorry-extra-pills">
+            <span class="soft-chip">🌸 You deserve all the kindness</span>
+            <span class="soft-chip">🐼 Our bond matters so much</span>
+            <span class="soft-chip">💗 Truly sorry from my heart</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 3: SPECIAL APOLOGY LETTER (ENVELOPE + TYPING)
+         ======================================================= -->
+    <section id="section-letter" class="section section-letter">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow-pill"><i data-lucide="mail-heart"></i> Handwritten Just For You</span>
+          <h2 class="section-title">A Letter From My Heart</h2>
+          <p class="section-subtitle" id="envelope-hint">Tap the pink envelope to open and read my letter 💌</p>
+        </div>
+
+        <div class="envelope-stage reveal-up">
+          <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-expanded="false"
+            aria-label="Click to open apology letter envelope">
+            <!-- Envelope Back -->
+            <div class="envelope-back"></div>
+
+            <!-- Letter Paper Inside -->
+            <article id="letter-paper" class="letter-paper" aria-live="polite">
+              <div class="letter-top-deco">
+                <span class="letter-stamp">🐼💕</span>
+                <span class="letter-date">With all my heart</span>
+              </div>
+              <div id="typed-letter-body" class="letter-handwriting"></div>
+              <span id="typing-cursor" class="typing-cursor" aria-hidden="true">|</span>
+            </article>
+
+            <!-- Envelope Front Pocket & Flap -->
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+
+            <!-- Cute Wax Heart Seal -->
+            <div class="wax-seal" aria-hidden="true">
+              <i data-lucide="heart"></i>
+            </div>
+          </div>
+
+          <div class="letter-actions">
+            <button id="toggle-envelope-btn" class="btn btn-soft" type="button">
+              <i data-lucide="mail-open"></i>
+              <span id="envelope-btn-text">Open Envelope 💌</span>
+            </button>
+            <button id="replay-typing-btn" class="btn btn-ghost hidden" type="button">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Replay Letter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 4: OUR FRIENDSHIP MEMORIES (SCRAPBOOK)
+         ======================================================= -->
+    <section id="section-memories" class="section section-memories">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow-pill"><i data-lucide="camera"></i> Little Scrapbook of Us</span>
+          <h2 class="section-title">Our Friendship Memories</h2>
+          <p class="section-subtitle">Every laugh, every silly moment, every memory with you is precious to me ✨</p>
+        </div>
+
+        <!--
+          EASY PHOTO REPLACEMENT GUIDE:
+          To put your real friendship photos in this gallery, simply replace:
+          - ./assets/photos/photo-1.jpg
+          - ./assets/photos/photo-2.jpg
+          - ./assets/photos/photo-3.jpg
+          - ./assets/photos/photo-4.jpg
+          Keep the same filenames (or update the src="..." attributes below).
+        -->
+        <div class="scrapbook-grid">
+          <figure class="polaroid-card tilt-left reveal-up" data-caption="My Favourite Person"
+            data-note="Thank you for always being my safe space and brightest sunshine 💕" tabindex="0">
+            <div class="washi-tape tape-pink" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img src="./assets/photos/photo-1.jpg" alt="My Favourite Person friendship memory" loading="lazy" />
+              <div class="polaroid-overlay">
+                <span><i data-lucide="zoom-in"></i> View Moment</span>
+              </div>
+            </div>
+            <figcaption class="polaroid-caption">
+              <span>My Favourite Person</span>
+              <span class="caption-heart">💗</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-right reveal-up" data-caption="Our Crazy Memories"
+            data-note="Nobody else makes me laugh until my stomach hurts the way you do! ✨" tabindex="0">
+            <div class="washi-tape tape-lavender" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img src="./assets/photos/photo-2.jpg" alt="Our Crazy Memories friendship memory" loading="lazy" />
+              <div class="polaroid-overlay">
+                <span><i data-lucide="zoom-in"></i> View Moment</span>
+              </div>
+            </div>
+            <figcaption class="polaroid-caption">
+              <span>Our Crazy Memories</span>
+              <span class="caption-heart">🌸</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-right-sm reveal-up" data-caption="Those Beautiful Moments"
+            data-note="Even the quietest little hangouts with you become core memories 🥺" tabindex="0">
+            <div class="washi-tape tape-cream" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img src="./assets/photos/photo-3.jpg" alt="Those Beautiful Moments friendship memory" loading="lazy" />
+              <div class="polaroid-overlay">
+                <span><i data-lucide="zoom-in"></i> View Moment</span>
+              </div>
+            </div>
+            <figcaption class="polaroid-caption">
+              <span>Those Beautiful Moments</span>
+              <span class="caption-heart">✨</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-card tilt-left-sm reveal-up" data-caption="A Friendship Worth Keeping"
+            data-note="No fight or bad day could ever change how lucky I am to have you 🐼" tabindex="0">
+            <div class="washi-tape tape-pink" aria-hidden="true"></div>
+            <div class="polaroid-frame">
+              <img src="./assets/photos/photo-4.jpg" alt="A Friendship Worth Keeping friendship memory"
+                loading="lazy" />
+              <div class="polaroid-overlay">
+                <span><i data-lucide="zoom-in"></i> View Moment</span>
+              </div>
+            </div>
+            <figcaption class="polaroid-caption">
+              <span>A Friendship Worth Keeping</span>
+              <span class="caption-heart">💞</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 5: A LITTLE SURPRISE GIFT
+         ======================================================= -->
+    <section id="section-gift" class="section section-gift">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow-pill"><i data-lucide="gift"></i> Special Delivery</span>
+          <h2 class="section-title">A Little Surprise Gift</h2>
+          <p class="section-subtitle" id="gift-instruction">Tap the pink gift box to unwrap your surprise! 🎀</p>
+        </div>
+
+        <div class="gift-stage reveal-up">
+          <div id="gift-burst-layer" class="gift-burst-layer" aria-hidden="true"></div>
+
+          <!-- Interactive Gift Box -->
+          <button id="gift-box-btn" class="gift-box" type="button" aria-expanded="false"
+            aria-label="Open pink surprise gift box">
+            <span class="gift-shadow" aria-hidden="true"></span>
+            <span class="gift-lid" aria-hidden="true">
+              <span class="gift-bow-left"></span>
+              <span class="gift-bow-right"></span>
+              <span class="gift-bow-center"></span>
+              <span class="gift-lid-ribbon"></span>
+            </span>
+            <span class="gift-base" aria-hidden="true">
+              <span class="gift-base-ribbon-v"></span>
+              <span class="gift-base-ribbon-h"></span>
+              <span class="gift-tag">For My Special One 💗</span>
+            </span>
+          </button>
+
+          <!-- Revealed Teddy Bear Holding a Heart -->
+          <div id="gift-reveal" class="gift-reveal hidden" aria-live="polite">
+            <div class="gift-teddy-card glass-card">
+              <svg id="gift-teddy" class="character-svg gift-teddy-svg" viewBox="0 0 260 250" fill="none"
+                xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute teddy bear holding a glowing heart">
+                <defs>
+                  <radialGradient id="gtFur" cx="50%" cy="38%" r="62%">
+                    <stop offset="0%" stop-color="#FFE0BE" />
+                    <stop offset="100%" stop-color="#DFA172" />
+                  </radialGradient>
+                  <linearGradient id="gtHeart" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFA5D1" />
+                    <stop offset="100%" stop-color="#FF478B" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="130" cy="232" rx="68" ry="12" fill="#E6A9C5" opacity="0.4" />
+                <!-- Ears -->
+                <circle cx="75" cy="64" r="24" fill="#DFA172" />
+                <circle cx="75" cy="64" r="13" fill="#FFD9E7" />
+                <circle cx="185" cy="64" r="24" fill="#DFA172" />
+                <circle cx="185" cy="64" r="13" fill="#FFD9E7" />
+                <!-- Cute Pink Bow on Ear -->
+                <g transform="translate(185, 42) rotate(15)">
+                  <ellipse cx="-10" cy="0" rx="10" ry="7" fill="#FF79B0" />
+                  <ellipse cx="10" cy="0" rx="10" ry="7" fill="#FF79B0" />
+                  <circle cx="0" cy="0" r="5" fill="#FF4B91" />
+                </g>
+                <!-- Body -->
+                <ellipse cx="130" cy="176" rx="58" ry="48" fill="url(#gtFur)" />
+                <ellipse cx="130" cy="178" rx="36" ry="30" fill="#FFF4EA" />
+                <!-- Feet -->
+                <ellipse cx="94" cy="218" rx="22" ry="14" fill="#CE8B5A" />
+                <circle cx="94" cy="218" r="9" fill="#FFD9E7" />
+                <ellipse cx="166" cy="218" rx="22" ry="14" fill="#CE8B5A" />
+                <circle cx="166" cy="218" r="9" fill="#FFD9E7" />
+                <!-- Head -->
+                <ellipse cx="130" cy="102" rx="66" ry="54" fill="url(#gtFur)" />
+                <!-- Snout -->
+                <ellipse cx="130" cy="117" rx="26" ry="19" fill="#FFF5EC" />
+                <ellipse cx="130" cy="110" rx="8.5" ry="6" fill="#5B3726" />
+                <path d="M120 121 Q125 127 130 121 Q135 127 140 121" stroke="#5B3726" stroke-width="2.6"
+                  stroke-linecap="round" fill="none" />
+                <!-- Joyful Eyes -->
+                <circle cx="100" cy="95" r="8" fill="#3B2318" />
+                <circle cx="103" cy="92" r="3" fill="#FFFFFF" />
+                <circle cx="160" cy="95" r="8" fill="#3B2318" />
+                <circle cx="163" cy="92" r="3" fill="#FFFFFF" />
+                <!-- Blush -->
+                <ellipse cx="82" cy="112" rx="12" ry="7" fill="#FF92BA" opacity="0.65" />
+                <ellipse cx="178" cy="112" rx="12" ry="7" fill="#FF92BA" opacity="0.65" />
+                <!-- Big Heart -->
+                <g class="held-heart">
+                  <path
+                    d="M130 156 C130 144, 111 136, 101 147 C91 158, 103 180, 130 197 C157 180, 169 158, 159 147 C149 136, 130 144, 130 156 Z"
+                    fill="url(#gtHeart)" />
+                  <path d="M110 150 C113 145, 119 145, 122 149" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+                    opacity="0.7" />
+                </g>
+                <!-- Arms -->
+                <ellipse cx="94" cy="168" rx="18" ry="13" transform="rotate(26 94 168)" fill="#DFA172" />
+                <ellipse cx="166" cy="168" rx="18" ry="13" transform="rotate(-26 166 168)" fill="#DFA172" />
+              </svg>
+
+              <p class="gift-message">A little gift to bring your smile back 💗</p>
+              <button id="send-extra-petals-btn" class="btn btn-soft btn-sm" type="button">
+                <i data-lucide="flower-2"></i>
+                <span>Sprinkle More Petals 🌸</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 6: CAN YOU FORGIVE ME?
+         ======================================================= -->
+    <section id="section-forgive" class="section section-forgive">
+      <div class="container">
+        <div class="forgive-card glass-card reveal-up">
+          <h2 class="section-title">Can You Forgive Me? <span class="emoji-pop">🥺</span></h2>
+
+          <!-- State 0: Asking Panda -->
+          <div id="forgive-state-ask" class="forgive-state">
+            <svg id="forgive-panda" class="character-svg forgive-panda-svg" viewBox="0 0 240 220" fill="none"
+              xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hopeful cute panda">
+              <defs>
+                <radialGradient id="fpBody" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#FBE8F1" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="120" cy="202" rx="64" ry="12" fill="#E3B3CB" opacity="0.4" />
+              <circle cx="70" cy="58" r="24" fill="#3B2E3A" />
+              <circle cx="70" cy="58" r="12" fill="#FFD1E4" opacity="0.55" />
+              <circle cx="170" cy="58" r="24" fill="#3B2E3A" />
+              <circle cx="170" cy="58" r="12" fill="#FFD1E4" opacity="0.55" />
+              <ellipse cx="120" cy="156" rx="54" ry="44" fill="url(#fpBody)" stroke="#F6D5E5" stroke-width="2" />
+              <path d="M71 140 C88 124, 152 124, 169 140 C156 156, 84 156, 71 140 Z" fill="#3B2E3A" />
+              <ellipse cx="88" cy="192" rx="20" ry="13" fill="#3B2E3A" />
+              <ellipse cx="152" cy="192" rx="20" ry="13" fill="#3B2E3A" />
+              <ellipse cx="120" cy="94" rx="64" ry="54" fill="url(#fpBody)" stroke="#F6D5E5" stroke-width="2" />
+              <ellipse cx="90" cy="94" rx="18" ry="21" transform="rotate(-12 90 94)" fill="#3B2E3A" />
+              <ellipse cx="150" cy="94" rx="18" ry="21" transform="rotate(12 150 94)" fill="#3B2E3A" />
+              <circle cx="93" cy="93" r="8.5" fill="#181218" />
+              <circle cx="96" cy="89" r="3.5" fill="#FFFFFF" />
+              <circle cx="90" cy="97" r="1.5" fill="#FFFFFF" />
+              <circle cx="147" cy="93" r="8.5" fill="#181218" />
+              <circle cx="150" cy="89" r="3.5" fill="#FFFFFF" />
+              <circle cx="144" cy="97" r="1.5" fill="#FFFFFF" />
+              <ellipse cx="68" cy="110" rx="11" ry="6.5" fill="#FF9AC2" opacity="0.65" />
+              <ellipse cx="172" cy="110" rx="11" ry="6.5" fill="#FF9AC2" opacity="0.65" />
+              <ellipse cx="120" cy="105" rx="7" ry="4.5" fill="#3B2E3A" />
+              <path d="M113 114 Q120 119 127 114" stroke="#3B2E3A" stroke-width="2.6" stroke-linecap="round"
+                fill="none" />
+              <!-- Pleading Little Paws -->
+              <ellipse cx="102" cy="152" rx="15" ry="12" transform="rotate(20 102 152)" fill="#3B2E3A" />
+              <ellipse cx="138" cy="152" rx="15" ry="12" transform="rotate(-20 138 152)" fill="#3B2E3A" />
+              <path class="loader-mini-heart"
+                d="M120 136 C120 131, 112 128, 109 133 C106 138, 112 145, 120 150 C128 145, 134 138, 131 133 C128 128, 120 131, 120 136 Z"
+                fill="#FF70A8" />
+            </svg>
+            <p class="forgive-subtext">Take all the time you need. Your feelings always come first.</p>
+          </div>
+
+          <!-- State 1: YES — Two Cute Pandas Hugging -->
+          <div id="forgive-state-yes" class="forgive-state hidden" aria-live="polite">
+            <svg id="hug-pandas-yes" class="character-svg hug-pandas-svg" viewBox="0 0 320 230" fill="none"
+              xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two cute pandas hugging happily">
+              <defs>
+                <radialGradient id="hpyBody" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#FCEAF3" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="160" cy="212" rx="108" ry="14" fill="#E9B2CE" opacity="0.42" />
+              <!-- Floating celebratory hearts -->
+              <path class="float-star"
+                d="M160 32 C160 24, 148 20, 144 27 C140 34, 150 43, 160 51 C170 43, 180 34, 176 27 C172 20, 160 24, 160 32 Z"
+                fill="#FF5D9E" />
+              <path class="float-star delay-1"
+                d="M84 44 C84 39, 76 36, 73 41 C70 46, 77 52, 84 57 C91 52, 98 46, 95 41 C92 36, 84 39, 84 44 Z"
+                fill="#FF94C2" />
+              <path class="float-star delay-2"
+                d="M236 44 C236 39, 228 36, 225 41 C222 46, 229 52, 236 57 C243 52, 250 46, 247 41 C244 36, 236 39, 236 44 Z"
+                fill="#FF94C2" />
+
+              <!-- Left Panda -->
+              <g class="hug-left">
+                <circle cx="80" cy="70" r="20" fill="#3B2E3A" />
+                <circle cx="144" cy="68" r="20" fill="#3B2E3A" />
+                <ellipse cx="116" cy="158" rx="48" ry="44" fill="url(#hpyBody)" stroke="#F7D6E6" stroke-width="2" />
+                <path d="M72 144 C90 128, 142 128, 160 144 C148 160, 84 160, 72 144 Z" fill="#3B2E3A" />
+                <ellipse cx="90" cy="196" rx="18" ry="12" fill="#3B2E3A" />
+                <ellipse cx="114" cy="102" rx="54" ry="46" fill="url(#hpyBody)" stroke="#F7D6E6" stroke-width="2" />
+                <ellipse cx="90" cy="100" rx="14" ry="17" transform="rotate(-10 90 100)" fill="#3B2E3A" />
+                <ellipse cx="136" cy="100" rx="14" ry="17" transform="rotate(10 136 100)" fill="#3B2E3A" />
+                <!-- Happy squint eyes -->
+                <path d="M82 100 Q90 92 98 100" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" />
+                <path d="M128 100 Q136 92 144 100" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+                  fill="none" />
+                <ellipse cx="75" cy="114" rx="10" ry="6" fill="#FF96BE" opacity="0.7" />
+                <ellipse cx="114" cy="109" rx="5.5" ry="3.8" fill="#3B2E3A" />
+                <path d="M107 116 Q114 123 121 116" stroke="#3B2E3A" stroke-width="2.5" stroke-linecap="round"
+                  fill="none" />
+              </g>
+
+              <!-- Right Panda -->
+              <g class="hug-right">
+                <circle cx="176" cy="68" r="20" fill="#3B2E3A" />
+                <circle cx="240" cy="70" r="20" fill="#3B2E3A" />
+                <ellipse cx="204" cy="158" rx="48" ry="44" fill="url(#hpyBody)" stroke="#F7D6E6" stroke-width="2" />
+                <path d="M160 144 C178 128, 230 128, 248 144 C236 160, 172 160, 160 144 Z" fill="#3B2E3A" />
+                <ellipse cx="230" cy="196" rx="18" ry="12" fill="#3B2E3A" />
+                <ellipse cx="206" cy="102" rx="54" ry="46" fill="url(#hpyBody)" stroke="#F7D6E6" stroke-width="2" />
+                <ellipse cx="184" cy="100" rx="14" ry="17" transform="rotate(-10 184 100)" fill="#3B2E3A" />
+                <ellipse cx="230" cy="100" rx="14" ry="17" transform="rotate(10 230 100)" fill="#3B2E3A" />
+                <path d="M176 100 Q184 92 192 100" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+                  fill="none" />
+                <path d="M222 100 Q230 92 238 100" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+                  fill="none" />
+                <ellipse cx="245" cy="114" rx="10" ry="6" fill="#FF96BE" opacity="0.7" />
+                <ellipse cx="206" cy="109" rx="5.5" ry="3.8" fill="#3B2E3A" />
+                <path d="M199 116 Q206 123 213 116" stroke="#3B2E3A" stroke-width="2.5" stroke-linecap="round"
+                  fill="none" />
+              </g>
+
+              <!-- Hugging Overlapping Arms -->
+              <ellipse cx="160" cy="156" rx="28" ry="13" fill="#3B2E3A" />
+              <path
+                d="M160 150 C160 145, 153 142, 150 147 C147 152, 153 158, 160 163 C167 158, 173 152, 170 147 C167 142, 160 145, 160 150 Z"
+                fill="#FF6BA6" />
+            </svg>
+            <p class="forgive-result-title">YAYYYY! You just made my day! 🐼💕</p>
+            <p class="forgive-subtext">I promise to cherish you and protect your smile always!</p>
+          </div>
+
+          <!-- State 2: STILL ANGRY — Cute Sad Panda (Respectful, Zero Pressure) -->
+          <div id="forgive-state-angry" class="forgive-state hidden" aria-live="polite">
+            <svg id="sad-panda" class="character-svg sad-panda-svg" viewBox="0 0 240 220" fill="none"
+              xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cute sad understanding panda">
+              <defs>
+                <radialGradient id="sadBody" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#F6E9F2" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="120" cy="202" rx="64" ry="12" fill="#D5B8CE" opacity="0.4" />
+              <circle cx="70" cy="64" r="22" fill="#3B2E3A" />
+              <circle cx="170" cy="64" r="22" fill="#3B2E3A" />
+              <ellipse cx="120" cy="158" rx="52" ry="42" fill="url(#sadBody)" stroke="#ECD6E5" stroke-width="2" />
+              <path d="M72 142 C88 128, 152 128, 168 142 C156 156, 84 156, 72 142 Z" fill="#3B2E3A" />
+              <ellipse cx="90" cy="192" rx="18" ry="12" fill="#3B2E3A" />
+              <ellipse cx="150" cy="192" rx="18" ry="12" fill="#3B2E3A" />
+              <ellipse cx="120" cy="96" rx="60" ry="50" fill="url(#sadBody)" stroke="#ECD6E5" stroke-width="2" />
+              <ellipse cx="92" cy="96" rx="16" ry="19" transform="rotate(-10 92 96)" fill="#3B2E3A" />
+              <ellipse cx="148" cy="96" rx="16" ry="19" transform="rotate(10 148 96)" fill="#3B2E3A" />
+              <circle cx="94" cy="96" r="7.5" fill="#181218" />
+              <circle cx="97" cy="93" r="3" fill="#FFFFFF" />
+              <circle cx="146" cy="96" r="7.5" fill="#181218" />
+              <circle cx="149" cy="93" r="3" fill="#FFFFFF" />
+              <path class="teardrop t-left" d="M85 106 C82 112, 81 116, 85 118 C89 116, 88 112, 85 106 Z"
+                fill="#9AE0FF" />
+              <ellipse cx="72" cy="110" rx="9" ry="5.5" fill="#FF9AC2" opacity="0.5" />
+              <ellipse cx="168" cy="110" rx="9" ry="5.5" fill="#FF9AC2" opacity="0.5" />
+              <ellipse cx="120" cy="106" rx="6" ry="4" fill="#3B2E3A" />
+              <path d="M111 117 Q120 112 129 117" stroke="#3B2E3A" stroke-width="2.5" stroke-linecap="round"
+                fill="none" />
+              <!-- Holding a cozy warm heart pillow -->
+              <ellipse cx="120" cy="158" rx="22" ry="16" fill="#FFD1E4" stroke="#FF9BC2" stroke-width="2" />
+              <ellipse cx="94" cy="156" rx="13" ry="10" transform="rotate(20 94 156)" fill="#3B2E3A" />
+              <ellipse cx="146" cy="156" rx="13" ry="10" transform="rotate(-20 146 156)" fill="#3B2E3A" />
+            </svg>
+            <p class="forgive-result-title gentle-text">
+              I understand. Take your time. I'll be here whenever you're ready.
+            </p>
+            <div class="hug-action-wrap">
+              <button id="big-hug-btn" class="btn btn-lavender" type="button">
+                <span>Sending You a Big Hug 🤗</span>
+              </button>
+              <p id="hug-feedback" class="hug-feedback hidden" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Interactive Choice Buttons -->
+          <div id="forgive-buttons" class="forgive-buttons">
+            <button id="btn-yes-forgive" class="btn btn-primary btn-glow" type="button">
+              <span>Yes, I Forgive You ❤️</span>
+            </button>
+            <button id="btn-still-angry" class="btn btn-soft-outline" type="button">
+              <span>I'm Still Angry 😤</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 7: FINAL SURPRISE (LAVENDER & PINK NIGHT SKY)
+         ======================================================= -->
+    <section id="section-finale" class="section section-finale">
+      <!-- Twinkling Stars & Moon -->
+      <div class="night-sky-decor" aria-hidden="true">
+        <div class="crescent-moon"></div>
+        <span class="night-star ns1">✦</span>
+        <span class="night-star ns2">✧</span>
+        <span class="night-star ns3">✦</span>
+        <span class="night-star ns4">⋆</span>
+        <span class="night-star ns5">✦</span>
+        <span class="night-star ns6">✧</span>
+        <span class="night-star ns7">✦</span>
+        <span class="night-star ns8">⋆</span>
+      </div>
+
+      <div class="container finale-container">
+        <div class="finale-illustration reveal-up">
+          <svg id="finale-pandas" class="character-svg finale-svg" viewBox="0 0 380 300" fill="none"
+            xmlns="http://www.w3.org/2000/svg" role="img"
+            aria-label="Two pandas hugging under a glowing heart in a starry flower garden">
+            <defs>
+              <radialGradient id="heartAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF9CD0" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#FF9CD0" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="glowHeartGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFD4EA" />
+                <stop offset="50%" stop-color="#FF78B4" />
+                <stop offset="100%" stop-color="#F54B94" />
+              </linearGradient>
+              <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6B4D84" />
+                <stop offset="100%" stop-color="#48305E" />
+              </linearGradient>
+            </defs>
+
+            <!-- Glowing Heart Above -->
+            <circle class="finale-heart-aura" cx="190" cy="76" r="68" fill="url(#heartAura)" />
+            <g class="finale-glow-heart">
+              <path
+                d="M190 62 C190 48, 166 39, 155 52 C143 66, 158 91, 190 112 C222 91, 237 66, 225 52 C214 39, 190 48, 190 62 Z"
+                fill="url(#glowHeartGrad)" />
+              <path d="M165 55 C168 49, 175 49, 178 54" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+                opacity="0.75" />
+            </g>
+
+            <!-- Soft Rounded Hill Mound -->
+            <path d="M22 268 Q190 212 358 268 Q364 286 336 290 Q190 298 44 290 Q16 286 22 268 Z"
+              fill="url(#hillGrad)" />
+
+            <!-- Two Pandas Hugging -->
+            <g class="finale-hug-group">
+              <!-- Left Panda -->
+              <circle cx="122" cy="138" r="18" fill="#3B2E3A" />
+              <circle cx="176" cy="136" r="18" fill="#3B2E3A" />
+              <ellipse cx="152" cy="212" rx="44" ry="40" fill="#FFF7FB" />
+              <path d="M112 200 C130 186, 174 186, 192 200 C180 214, 124 214, 112 200 Z" fill="#3B2E3A" />
+              <ellipse cx="150" cy="166" rx="48" ry="42" fill="#FFF7FB" />
+              <ellipse cx="130" cy="164" rx="12" ry="15" transform="rotate(-10 130 164)" fill="#3B2E3A" />
+              <ellipse cx="170" cy="164" rx="12" ry="15" transform="rotate(10 170 164)" fill="#3B2E3A" />
+              <path d="M123 164 Q130 158 137 164" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"
+                fill="none" />
+              <path d="M163 164 Q170 158 177 164" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"
+                fill="none" />
+              <ellipse cx="116" cy="176" rx="8" ry="5" fill="#FF94BF" opacity="0.7" />
+              <ellipse cx="150" cy="172" rx="5" ry="3.5" fill="#3B2E3A" />
+              <path d="M144 179 Q150 184 156 179" stroke="#3B2E3A" stroke-width="2.2" stroke-linecap="round"
+                fill="none" />
+
+              <!-- Right Panda -->
+              <circle cx="204" cy="136" r="18" fill="#3B2E3A" />
+              <circle cx="258" cy="138" r="18" fill="#3B2E3A" />
+              <ellipse cx="228" cy="212" rx="44" ry="40" fill="#FFF7FB" />
+              <path d="M188 200 C206 186, 250 186, 268 200 C256 214, 200 214, 188 200 Z" fill="#3B2E3A" />
+              <ellipse cx="230" cy="166" rx="48" ry="42" fill="#FFF7FB" />
+              <ellipse cx="210" cy="164" rx="12" ry="15" transform="rotate(-10 210 164)" fill="#3B2E3A" />
+              <ellipse cx="250" cy="164" rx="12" ry="15" transform="rotate(10 250 164)" fill="#3B2E3A" />
+              <path d="M203 164 Q210 158 217 164" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"
+                fill="none" />
+              <path d="M243 164 Q250 158 257 164" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"
+                fill="none" />
+              <ellipse cx="264" cy="176" rx="8" ry="5" fill="#FF94BF" opacity="0.7" />
+              <ellipse cx="230" cy="172" rx="5" ry="3.5" fill="#3B2E3A" />
+              <path d="M224 179 Q230 184 236 179" stroke="#3B2E3A" stroke-width="2.2" stroke-linecap="round"
+                fill="none" />
+
+              <!-- Intertwined Hug Arms -->
+              <ellipse cx="190" cy="210" rx="25" ry="12" fill="#3B2E3A" />
+            </g>
+
+            <!-- Cute Pastel Flowers Along the Hill -->
+            <g transform="translate(65, 256)">
+              <circle cx="0" cy="-6" r="5" fill="#FFB8D8" />
+              <circle cx="6" cy="-1" r="5" fill="#FFCBE4" />
+              <circle cx="3" cy="6" r="5" fill="#FFB8D8" />
+              <circle cx="-3" cy="6" r="5" fill="#FFCBE4" />
+              <circle cx="-6" cy="-1" r="5" fill="#FFB8D8" />
+              <circle cx="0" cy="0" r="3.5" fill="#FFE680" />
+            </g>
+            <g transform="translate(105, 245)">
+              <circle cx="0" cy="-5" r="4.5" fill="#E3C4FF" />
+              <circle cx="5" cy="-1" r="4.5" fill="#F0DBFF" />
+              <circle cx="3" cy="5" r="4.5" fill="#E3C4FF" />
+              <circle cx="-3" cy="5" r="4.5" fill="#F0DBFF" />
+              <circle cx="-5" cy="-1" r="4.5" fill="#E3C4FF" />
+              <circle cx="0" cy="0" r="3" fill="#FFF0A8" />
+            </g>
+            <g transform="translate(278, 246)">
+              <circle cx="0" cy="-5" r="4.5" fill="#FFB8D8" />
+              <circle cx="5" cy="-1" r="4.5" fill="#FFCBE4" />
+              <circle cx="3" cy="5" r="4.5" fill="#FFB8D8" />
+              <circle cx="-3" cy="5" r="4.5" fill="#FFCBE4" />
+              <circle cx="-5" cy="-1" r="4.5" fill="#FFB8D8" />
+              <circle cx="0" cy="0" r="3" fill="#FFE680" />
+            </g>
+            <g transform="translate(318, 258)">
+              <circle cx="0" cy="-6" r="5" fill="#E3C4FF" />
+              <circle cx="6" cy="-1" r="5" fill="#F0DBFF" />
+              <circle cx="3" cy="6" r="5" fill="#E3C4FF" />
+              <circle cx="-3" cy="6" r="5" fill="#F0DBFF" />
+              <circle cx="-6" cy="-1" r="5" fill="#E3C4FF" />
+              <circle cx="0" cy="0" r="3.5" fill="#FFF0A8" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="finale-card reveal-up">
+          <p class="finale-quote">
+            "No matter what happens, our friendship will always be special to me."
+          </p>
+          <p class="finale-subquote">
+            "You're one of my favourite people. ❤️"
+          </p>
+          <div class="finale-footer-badge">
+            <span>Made with endless love &amp; panda hugs 🐼💗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PHOTO LIGHTBOX MODAL (SCRAPBOOK PREVIEW)
+       ========================================================= -->
+  <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-caption">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close photo preview">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-img-wrap">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <h3 id="modal-caption" class="modal-caption"></h3>
+      <p id="modal-note" class="modal-note"></p>
+    </div>
+  </div>
+
+  <!-- Scripts (local vendor libs + app script) -->
+  <script src="./js/vendor/gsap.min.js"></script>
+  <script src="./js/vendor/ScrollTrigger.min.js"></script>
+  <script src="./js/vendor/lucide.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+
+</html>
